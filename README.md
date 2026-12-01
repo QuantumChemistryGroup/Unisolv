@@ -147,4 +147,4 @@ If you use **Unisolv** in published work, please cite:
 
 1. **Solv: An Alternative Continuum Model Implementation Based on Fixed Atomic Charges, Scaled Particle Theory, and the Atom–Atom Potential Method** Y. Minenkov  *J. Chem. Theor. Comput. 2023, 19, 5221 – 5230 (DOI: 10.1021/acs.jctc.3c00410)*.
 2. **Charge Model 5 (CM5):** A. V. Marenich, S. V. Jerome, C. J. Cramer, D. G. Truhlar, *"Charge Model 5: An Extension of Hirshfeld Population Analysis for the Accurate Description of Molecular Interactions in Gaseous and Condensed Phases"*, *J. Chem. Theory Comput.* **2012**, *8* (2), 527–541. DOI: `10.1021/ct200866d`.
-3. Vyboishchikov, S. F.; **Voityuk, A. A. Fast Non-Iterative Calculation of Solvation Energies for Water and Non-Aqueous Solvents.** *J. Comput. Chem.* **2021**, *42*, 1184−1194.
+3. Vyboishchikov, S. F.; Voityuk, A. A. **Fast Non-Iterative Calculation of Solvation Energies for Water and Non-Aqueous Solvents.** *J. Comput. Chem.* **2021**, *42*, 1184−1194.
