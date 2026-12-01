@@ -38,6 +38,15 @@ where the Pauling-type bond order $B_{kk'} = \exp\big[-\alpha (r_{kk'} - R_k - R
 
 ---
 
+## Quick Start
+
+Run the precompiled static Linux binary directly from the cloned repository:
+
+    chmod +x unisolv-linux-x86_64
+    ./unisolv-linux-x86_64 input_hirshfeld.xyz water 300 100 --cm5
+
+---
+
 ## Compilation
 
 ### 1. Local Optimized Build (Recommended for your machine)
@@ -124,11 +133,13 @@ H    0.000000   -0.757200   -0.469200    0.127050
 
 ## Parameter Files
 
-Keep `solv.txt`, `radii_el.txt`, and `radii_disp.txt` either in your working directory or in the same folder as the `unisolv` binary:
+Keep all six parameter tables either in your working directory or in the same folder as the `unisolv` binary:
 
-- **`solv.txt`**: Solvent database containing solvent name, bulk dielectric constant ($\varepsilon$), solvent probe radius ($\text{\AA}$), and surface tension / cavitation-dispersion coefficients. Custom solvents can be added directly as new rows.
+- **`solv.txt`**: Solvent database containing solvent name, bulk dielectric constant ($\varepsilon$), solvent probe radius ($\text{\AA}$), and surface tension / cavitation-dispersion coefficients.
 - **`radii_el.txt`**: Element-specific atomic radii ($\text{\AA}$) used to build the electrostatic cavity.
-- **`radii_disp.txt`**: Element-specific dispersion/cavitation parameters.
+- **`radii_disp.txt`**: Element-specific dispersion parameters.
+- **`radii_cav.txt` & `radii_cav_main.txt`**: Atomic cavitation radii tables.
+- **`ki.txt`**: Element-specific scaling parameters.
 
 ---
 
