@@ -1,6 +1,6 @@
 # Unisolv
 
-**Unisolv** is a fast, self-contained C11/OpenMP continuum solvation solver for computing solvation free energies (\(\Delta G_{\text{solv}}\)) of neutral organic molecules, ions, polypeptides, and transition-metal complexes.
+**Unisolv** is a fast, self-contained C11/OpenMP continuum solvation solver for computing solvation free energies ($\Delta G_{\text{solv}}$) of neutral organic molecules, ions, polypeptides, and transition-metal complexes.
 
 Built for high-throughput conformational ensembles and large molecular systems, **Unisolv** eliminates external linear-algebra dependencies and external charge-conversion wrappers while keeping memory consumption under **10 MB RAM**.
 
@@ -9,9 +9,9 @@ Built for high-throughput conformational ensembles and large molecular systems, 
 ## Key Highlights
 
 - **Zero External Dependencies:** Pure C11 + OpenMP implementation (`-lm` only). No `LAPACK`, `BLAS`, Fortran runtime, or Python environment required.
-- **Constant Low Memory Footprint:** Solves surface polarization iteratively/directly without allocating giant \(N_{\text{grid}} \times N_{\text{grid}}\) dense matrices, preventing out-of-memory crashes on large peptides (e.g., Ala₁₉) and dense Lebedev/Fibonacci grids.
+- **Constant Low Memory Footprint:** Solves surface polarization iteratively/directly without allocating giant $N_{\text{grid}} \times N_{\text{grid}}$ dense matrices, preventing out-of-memory crashes on large peptides (e.g., Ala₁₉) and dense Lebedev/Fibonacci grids.
 - **Smooth Sphere-Junction Regularization:** Eliminates numerical instabilities and singularities when surface grid points from neighboring atomic spheres approach one another.
-- **Exact Built-in Charge Model 5 (`CM5` / `CM5M`):** Converts 5th-column Hirshfeld atomic charges (from ORCA, Gaussian, xTB, etc.) into CM5 charges in memory for elements **\(Z = 1\dots 118\)**, matching the reference Fortran `CM5PAC` (May 2015) implementation to 10⁻⁶ e.
+- **Exact Built-in Charge Model 5 (`CM5` / `CM5M`):** Converts 5th-column Hirshfeld atomic charges (from ORCA, Gaussian, xTB, etc.) into CM5 charges in memory for elements **$Z = 1\dots 118$**, matching the reference Fortran `CM5PAC` (May 2015) implementation to 10⁻⁶ e.
 - **Trajectory & Ensemble Ready:** Processes both single geometries and multi-frame `.xyz` trajectories (from `Uniconf`, `CREST`, or MD) in a single pass with OpenMP multi-threading.
 - **Self-Locating Parameter Tables:** Automatically searches for `solv.txt`, `radii_el.txt`, and `radii_disp.txt` first in the current working directory (`./`) and then in the directory containing the `unisolv` executable.
 
@@ -20,20 +20,20 @@ Built for high-throughput conformational ensembles and large molecular systems, 
 ## Physical Model & Methodology
 
 ### 1. Solvation Free Energy Decomposition
-The total free energy of transfer from the gas phase to solution (\(\Delta G_{\text{solv}}\), in **kcal/mol**) is partitioned into electrostatic and non-electrostatic contributions:
+The total free energy of transfer from the gas phase to solution ($\Delta G_{\text{solv}}$, in **kcal/mol**) is partitioned into electrostatic and non-electrostatic contributions:
 
-\[\Delta G_{\text{solv}} = \Delta G_{\text{el}} + \Delta G_{\text{cav}} + \Delta G_{\text{disp}}\]
+$$\Delta G_{\text{solv}} = \Delta G_{\text{el}} + \Delta G_{\text{cav}} + \Delta G_{\text{disp}}$$
 
-- **Electrostatic Polarization (\(\Delta G_{\text{el}}\)):** Computed via apparent surface charges distributed over the solvent-accessible surface (SAS) constructed from element-specific electrostatic radii (`radii_el.txt`) and the solvent probe radius (`solv.txt`), scaled by the dielectric factor \(f(\varepsilon) = (\varepsilon - 1) / (\varepsilon + k)\).
-- **Cavitation & Dispersion (\(\Delta G_{\text{cav}} + \Delta G_{\text{disp}}\)):** Evaluated from exposed atomic surface areas using solvent surface tension / cavitation descriptors (`solv.txt`) and atomic dispersion parameters (`radii_disp.txt`).
+- **Electrostatic Polarization ($\Delta G_{\text{el}}$):** Computed via apparent surface charges distributed over the solvent-accessible surface (SAS) constructed from element-specific electrostatic radii (`radii_el.txt`) and the solvent probe radius (`solv.txt`), scaled by the dielectric factor $f(\varepsilon) = (\varepsilon - 1) / (\varepsilon + k)$.
+- **Cavitation & Dispersion ($\Delta G_{\text{cav}} + \Delta G_{\text{disp}}$):** Evaluated from exposed atomic surface areas using solvent surface tension / cavitation descriptors (`solv.txt`) and atomic dispersion parameters (`radii_disp.txt`).
 
 ### 2. Built-in Hirshfeld → CM5 Charge Conversion (`--cm5`)
-When invoked with `--cm5`, **Unisolv** converts input Hirshfeld population charges \(q_k^{\text{Hirsh}}\) into CM5 charges \(q_k^{\text{CM5}}\) using the Marenich–Cramer–Truhlar bond-order dipole-preserving scheme:
+When invoked with `--cm5`, **Unisolv** converts input Hirshfeld population charges $q_k^{\text{Hirsh}}$ into CM5 charges $q_k^{\text{CM5}}$ using the Marenich–Cramer–Truhlar bond-order dipole-preserving scheme:
 
-\[q_k^{\text{CM5}} = q_k^{\text{Hirsh}} + \sum_{k' \neq k} T_{kk'} \, B_{kk'}\]
+$$q_k^{\text{CM5}} = q_k^{\text{Hirsh}} + \sum_{k' \neq k} T_{kk'} \, B_{kk'}$$
 
-where the Pauling-type bond order \(B_{kk'} = \exp\big[-\alpha (r_{kk'} - R_k - R_{k'})\big]\) uses Pyykkö–Atsumi single-bond covalent radii (\(R_k\)) and \(\alpha = 2.474\text{ \AA}^{-1}\), and \(T_{kk'} = D_k - D_{k'}\) (with pairwise parameters \(D_{kk'}\) for H–C, H–N, H–O, C–N, C–O, N–O).
-- Covers the entire periodic table **\(Z = 1\dots 118\)** (including transition metals, lanthanides, and actinides).
+where the Pauling-type bond order $B_{kk'} = \exp\big[-\alpha (r_{kk'} - R_k - R_{k'})\big]$ uses Pyykkö–Atsumi single-bond covalent radii ($R_k$) and $\alpha = 2.474\text{ \AA}^{-1}$, and $T_{kk'} = D_k - D_{k'}$ (with pairwise parameters $D_{kk'}$ for H–C, H–N, H–O, C–N, C–O, N–O).
+- Covers the entire periodic table **$Z = 1\dots 118$** (including transition metals, lanthanides, and actinides).
 - Optional `--cm5m` flag enables the coordination-number-dependent Ag–Ag correction term for silver clusters.
 
 ---
